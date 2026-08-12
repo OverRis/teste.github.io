@@ -62,6 +62,25 @@
             animation: pulse 1.5s infinite;
         }
 
+        .botao-musica {
+            margin-top: 24px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff4d8d, #ff8a5b);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 14px 26px;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(255, 77, 141, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .botao-musica:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(255, 77, 141, 0.45);
+        }
+
         @keyframes pulse {
             0%, 100% {
                 transform: scale(1);
@@ -77,6 +96,24 @@
     <main class="card">
         <h1>Para você <span class="heart">❤</span></h1>
         <p>Uma página simples, bonita e pronta para ser publicada no GitHub Pages.</p>
+
+        <audio id="musica" src="musica/Meu amor.mp3" preload="auto"></audio>
+        <button class="botao-musica" id="botaoMusica" type="button">▶ Tocar música</button>
     </main>
+
+    <script>
+        const audio = document.getElementById('musica');
+        const botaoMusica = document.getElementById('botaoMusica');
+
+        botaoMusica.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                botaoMusica.textContent = '⏸ Pausar música';
+            } else {
+                audio.pause();
+                botaoMusica.textContent = '▶ Tocar música';
+            }
+        });
+    </script>
 </body>
 </html>
